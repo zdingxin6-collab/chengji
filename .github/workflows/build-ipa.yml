@@ -1,5 +1,7 @@
 name: Build unsigned IPA
 on: [workflow_dispatch, push]
+permissions:
+  contents: write
 jobs:
   build:
     runs-on: macos-latest
@@ -15,7 +17,8 @@ jobs:
           mkdir -p Payload
           cp -R build/Build/Products/Release-iphoneos/ChengJi.app Payload/
           zip -r ChengJi-unsigned.ipa Payload
-      - uses: actions/upload-artifact@v4
+      - uses: softprops/action-gh-release@v2
         with:
-          name: ChengJi-unsigned-ipa
-          path: ChengJi-unsigned.ipa
+          tag_name: ipa
+          name: 成绩分析 IPA
+          files: ChengJi-unsigned.ipa

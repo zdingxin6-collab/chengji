@@ -3,7 +3,12 @@ import WebKit
 
 @main
 struct ChengJiApp: App {
-    var body: some Scene { WindowGroup { ContentView().ignoresSafeArea(.container, edges: .bottom) } }
+    var body: some Scene {
+        WindowGroup {
+            ContentView()
+                .ignoresSafeArea(.all)
+        }
+    }
 }
 
 struct ContentView: UIViewRepresentable {
@@ -13,6 +18,8 @@ struct ContentView: UIViewRepresentable {
         let web = WKWebView(frame: .zero, configuration: config)
         web.scrollView.contentInsetAdjustmentBehavior = .never
         web.isOpaque = false
+        web.backgroundColor = .systemBackground
+        web.scrollView.backgroundColor = .systemBackground
         if let url = Bundle.main.url(forResource: "index", withExtension: "html") {
             web.loadFileURL(url, allowingReadAccessTo: url.deletingLastPathComponent())
         }

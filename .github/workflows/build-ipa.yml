@@ -1,0 +1,21 @@
+name: Build unsigned IPA
+on: [workflow_dispatch, push]
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p ChengJi
+          mv ChengJiApp.swift Info.plist index.html ChengJi/
+      - run: brew install xcodegen
+      - run: xcodegen generate
+      - run: |
+          xcodebuild -project ChengJi.xcodeproj -scheme ChengJi -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+          mkdir -p Payload
+          cp -R build/Build/Products/Release-iphoneos/ChengJi.app Payload/
+          zip -r ChengJi-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChengJi-unsigned-ipa
+          path: ChengJi-unsigned.ipa

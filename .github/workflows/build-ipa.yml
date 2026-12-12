@@ -8,8 +8,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          mkdir -p ChengJi
+          mkdir -p ChengJi/Assets.xcassets/AppIcon.appiconset
           mv ChengJiApp.swift Info.plist index.html ChengJi/
+          mv AppIcon.png ChengJi/Assets.xcassets/AppIcon.appiconset/
+          sed -i '' 's/成绩分析/单招成绩分析/g' ChengJi/Info.plist
+          printf '{"images":[{"filename":"AppIcon.png","idiom":"iphone","scale":"1x","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > ChengJi/Assets.xcassets/AppIcon.appiconset/Contents.json
+          printf '{"info":{"author":"xcode","version":1}}' > ChengJi/Assets.xcassets/Contents.json
       - run: brew install xcodegen
       - run: xcodegen generate
       - run: |
@@ -20,5 +24,5 @@ jobs:
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: ipa
-          name: 成绩分析 IPA
+          name: 单招成绩分析 IPA
           files: ChengJi-unsigned.ipa

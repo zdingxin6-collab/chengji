@@ -6,23 +6,28 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - run: |
-          mkdir -p ChengJi/Assets.xcassets/AppIcon.appiconset
-          mv ChengJiApp.swift Info.plist index.html ChengJi/
-          mv AppIcon.png ChengJi/Assets.xcassets/AppIcon.appiconset/
-          sed -i '' 's/成绩分析/单招成绩分析/g' ChengJi/Info.plist
-          printf '{"images":[{"filename":"AppIcon.png","idiom":"iphone","scale":"1x","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > ChengJi/Assets.xcassets/AppIcon.appiconset/Contents.json
-          printf '{"info":{"author":"xcode","version":1}}' > ChengJi/Assets.xcassets/Contents.json
-      - run: brew install xcodegen
-      - run: xcodegen generate
-      - run: |
-          xcodebuild -project ChengJi.xcodeproj -scheme ChengJi -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
-          mkdir -p Payload
-          cp -R build/Build/Products/Release-iphoneos/ChengJi.app Payload/
-          zip -r ChengJi-unsigned.ipa Payload
-      - uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ipa
-          name: 单招成绩分析 IPA
-          files: ChengJi-unsigned.ipa
+        - uses: actions/checkout@v4
+        - run: |
+            mkdir -p ChengJi/Assets.xcassets/AppIcon.appiconset
+            mv ChengJiApp.swift Info.plist index.html ChengJi/
+            mv AppIcon.png ChengJi/Assets.xcassets/AppIcon.appiconset/
+            sed -i '' 's/成绩分析/单招成绩分析/g' ChengJi/Info.plist
+            printf '{"images":[{"filename":"AppIcon.png","idiom":"iphone","scale":"1x","size":"1024x1024"}],"info":{"author":"xcode","version":1}}' > ChengJi/Assets.xcassets/AppIcon.appiconset/Contents.json
+            printf '{"info":{"author":"xcode","version":1}}' > ChengJi/Assets.xcassets/Contents.json
+        - run: |
+            mkdir -p ChengJi/zh-Hans.lproj
+            printf '"CFBundleDisplayName" = "单招成绩分析";\n' > ChengJi/zh-Hans.lproj/InfoPlist.strings
+            printf '' > ChengJi/zh-Hans.lproj/Localizable.strings
+        - run: brew install xcodegen
+        - run: xcodegen generate
+        - run: |
+            xcodebuild -project ChengJi.xcodeproj -scheme ChengJi -configuration Release -sdk iphoneos -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO build
+            mkdir -p Payload
+            cp -R build/Build/Products/Release-iphoneos/ChengJi.app Payload/
+            zip -r ChengJi-unsigned.ipa Payload
+        - uses: softprops/action-gh-release@v2
+          with:
+            tag_name: ipa
+            name: 单招成绩分析 IPA
+            files: ChengJi-unsigned.ipa
+

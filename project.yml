@@ -1,6 +1,7 @@
 name: ChengJi
 options:
   bundleIdPrefix: com.zhangdingxin
+  knownRegions: [zh-Hans, en, Base]
 targets:
   ChengJi:
     type: application
@@ -11,6 +12,10 @@ targets:
       path: ChengJi/Info.plist
       properties:
         CFBundleDisplayName: 单招成绩分析
+        CFBundleDevelopmentRegion: zh-Hans
+        CFBundleLocalizations: [zh-Hans, zh_CN]
+        NSPhotoLibraryUsageDescription: 用于选择头像、背景图和成绩截图
+        NSCameraUsageDescription: 用于拍摄成绩截图
         UILaunchStoryboardName: ""
         UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
         UIStatusBarStyle: UIStatusBarStyleDefault
